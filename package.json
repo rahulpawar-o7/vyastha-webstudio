@@ -1,0 +1,14 @@
+{
+  "name": "vyastha-webstudio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vyastha WebStudio — independently deployable website for webstudio.vyastha.in",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node src/build.js",
+    "start": "node server/server.js",
+    "dev": "node src/build.js && node server/server.js",
+    "test": "node --test tests/*.test.js"
+  }
+}

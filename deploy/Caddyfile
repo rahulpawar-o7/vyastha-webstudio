@@ -1,0 +1,6 @@
+# Caddy obtains and renews the HTTPS certificate for webstudio.vyastha.in automatically
+# (Let's Encrypt), once the DNS A/AAAA record points at this server.
+webstudio.vyastha.in {
+	encode zstd gzip
+	reverse_proxy webstudio:3000
+}

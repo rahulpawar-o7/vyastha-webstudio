@@ -1,0 +1,35 @@
+# Run from the repository root:  docker compose -f deploy/docker-compose.yml --env-file .env up -d --build
+# This stack is completely separate from the main vyastha.in deployment.
+services:
+  webstudio:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        SITE_URL: ${SITE_URL:-https://webstudio.vyastha.in}
+        CONTACT_EMAIL: ${CONTACT_EMAIL:-vyastha.official@gmail.com}
+        WHATSAPP_NUMBER: ${WHATSAPP_NUMBER:-919826880544}
+    restart: unless-stopped
+    environment:
+      SITE_URL: ${SITE_URL:-https://webstudio.vyastha.in}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      ENQUIRY_TO: ${ENQUIRY_TO:-}
+      ENQUIRY_FROM: ${ENQUIRY_FROM:-}
+      ENQUIRY_WEBHOOK_URL: ${ENQUIRY_WEBHOOK_URL:-}
+    volumes:
+      - enquiries:/data
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [webstudio]
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  enquiries:
+  caddy_data:
+  caddy_config:
